@@ -61,6 +61,7 @@ import io.bosonnetwork.ConnectionStatusListener;
 import io.bosonnetwork.CryptoContext;
 import io.bosonnetwork.Id;
 import io.bosonnetwork.Identity;
+import io.bosonnetwork.ListenerRegistration;
 import io.bosonnetwork.LookupOption;
 import io.bosonnetwork.Node;
 import io.bosonnetwork.NodeInfo;
@@ -129,8 +130,8 @@ import io.bosonnetwork.web.client.SelfIssuedAccessTokens;
  *
  * <h2>Unsupported operations</h2>
  * Some {@link Node} methods are not meaningful for a gateway client: {@link #getNodeInfo()} throws
- * {@link UnsupportedOperationException}, while {@link #bootstrap(NodeInfo) bootstrap},
- * {@link #addConnectionStatusListener} and {@link #removeConnectionStatusListener} are no-ops.
+ * {@link UnsupportedOperationException}, while {@link #bootstrap(NodeInfo) bootstrap} and
+ * {@link #addConnectionStatusListener} are no-ops.
  *
  * <p>Instances are obtained through {@link #builder()}.
  */
@@ -248,16 +249,9 @@ public class HiggsNode implements Node {
 	 *           could change, so the registered listener is never invoked.
 	 */
 	@Override
-	public void addConnectionStatusListener(ConnectionStatusListener listener) {
-	}
-
-	/**
-	 * {@inheritDoc}
-	 *
-	 * @implNote No-op in the gateway client (see {@link #addConnectionStatusListener}).
-	 */
-	@Override
-	public void removeConnectionStatusListener(ConnectionStatusListener listener) {
+	public ListenerRegistration addConnectionStatusListener(ConnectionStatusListener listener) {
+		Objects.requireNonNull(listener, "listener");
+		return ListenerRegistration.NOOP;
 	}
 
 	@Override
